@@ -1,0 +1,8 @@
+## Interface: 16001, 16002, 16003, 16100, 16101, 16200
+## Title: Fishing Reminder
+## Notes: Shows a reminder when you have a fishing pole equipped and haven't fished for a while.
+## Version: 1.0.0
+## SavedVariables: FishingReminderDB
+
+FishingReminder.lua
+Options.lua
