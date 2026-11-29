@@ -1,22 +1,26 @@
 # Fishing Reminder
 
-Shows a "Time to fish!" reminder when you have a fishing pole equipped and haven't fished for a while.
+Shows a reminder when you have a fishing pole equipped and haven't fished for a while, for World of Warcraft Forever.
 
-- The timer starts when you equip a pole and restarts every time you cast or finish fishing.
-- The reminder disappears when you cast again or unequip the pole, and it stays hidden in combat and while dead.
-- Nothing runs while no fishing pole is equipped.
-- Open the game's Edit Mode to drag the reminder where you want it. Clicking it there opens its settings, as with Consumable Bar.
-- **Test reminder** keeps the reminder on screen until you stop the test, so you can see and place it without a pole (`/fishingreminder test` toggles it too).
+## Features
 
-## Options
+- **Reminder:** appears after a set time without fishing (default 60 seconds), and goes away when you cast or unequip the pole. Hidden in combat and while dead.
+- **Custom text and sound:** change the message (up to 40 characters) and the warning sound.
+- **Edit Mode:** drag the reminder where you want it, and open its settings from there.
+- **Test mode:** keeps the reminder on screen so you can place it without a pole (`/fishingreminder test`).
 
-`/fishingreminder` opens the options (also under Game Menu > Options > AddOns):
-
-- **Remind after**: seconds without fishing before the reminder appears (default 60).
-- **Message**: the reminder text (up to 40 characters, default "Time to fish!").
-- **Play a sound**: warning sound when the reminder appears.
-- **Scale**, **Message**, **Test reminder** and **Reset position**: also in the Edit Mode dialog.
+Settings: Game Menu > Options > AddOns > Fishing Reminder, or `/fishingreminder`. Nothing runs while no pole is equipped.
 
 ## Installation
 
-Install with WoWUp from the GitHub releases of `wowf-fishing-reminder`, or copy the `FishingReminder` folder into `Interface/AddOns`.
+### WoWUp
+1. Open WoWUp and select the World of Warcraft Forever client.
+2. Go to **Get Addons** and click **Install from URL**.
+3. Paste `https://github.com/MechanicalFerret/wowf-fishing-reminder` and click **Install**.
+
+WoWUp will then update the addon for you when a new release is published.
+
+### Manual
+1. Download the latest zip from the [Releases](https://github.com/MechanicalFerret/wowf-fishing-reminder/releases) page.
+2. Extract it so the folder is named `FishingReminder` and sits inside `World of Warcraft/_forever_/Interface/AddOns`.
+3. Restart the game, or run `/reload` if it is already open.
