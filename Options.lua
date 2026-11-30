@@ -158,7 +158,7 @@ function ns.RefreshOptions()
 	for _, fn in ipairs(refreshers) do fn() end
 end
 
--- Settings shown beside the reminder while it is selected in Edit Mode
+-- Settings in a movable window, shown while the reminder is selected in Edit Mode
 local dialog
 
 function ns.ShowEditDialog(frame)
@@ -168,6 +168,12 @@ function ns.ShowEditDialog(frame)
 		dialog:SetFrameStrata("DIALOG")
 		dialog:SetClampedToScreen(true)
 		dialog:EnableMouse(true)
+		-- a free-standing window: it opens in the middle of the screen and is dragged where you want it
+		dialog:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
+		dialog:SetMovable(true)
+		dialog:RegisterForDrag("LeftButton")
+		dialog:SetScript("OnDragStart", dialog.StartMoving)
+		dialog:SetScript("OnDragStop", dialog.StopMovingOrSizing)
 		dialog:SetBackdrop({
 			bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
 			edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
@@ -188,14 +194,6 @@ function ns.ShowEditDialog(frame)
 		Checkbox(dialog, "Play a sound", 20, -132, "sound")
 		TestButton(dialog, 20, -166)
 		ResetButton(dialog, 20, -194)
-	end
-	-- below the reminder when it is in the top half of the screen, above otherwise
-	local _, cy = frame:GetCenter()
-	dialog:ClearAllPoints()
-	if cy and cy > UIParent:GetHeight() / 2 / (frame:GetEffectiveScale() / UIParent:GetEffectiveScale()) then
-		dialog:SetPoint("TOP", frame, "BOTTOM", 0, -12)
-	else
-		dialog:SetPoint("BOTTOM", frame, "TOP", 0, 12)
 	end
 	ns.RefreshOptions()
 	dialog:Show()
