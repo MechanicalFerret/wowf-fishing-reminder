@@ -5,8 +5,9 @@ Shows a reminder when you have a fishing pole equipped and haven't fished for a 
 ## Features
 
 - **Reminder:** appears after a set time without fishing (default 60 seconds), and goes away when you cast or unequip the pole. Hidden in combat and while dead.
+- **Cast button:** a large button that casts Fishing while a pole is equipped. Hidden in combat, and can be turned off.
 - **Custom text and sound:** change the message (up to 40 characters) and the warning sound.
-- **Edit Mode:** drag the reminder where you want it, and open its settings from there.
+- **Edit Mode:** drag the reminder and cast button where you want them, and open its settings from there.
 - **Test mode:** keeps the reminder on screen so you can place it without a pole (`/fishingreminder test`).
 
 Settings: Game Menu > Options > AddOns > Fishing Reminder, or `/fishingreminder`. Nothing runs while no pole is equipped.

@@ -19,6 +19,7 @@ end
 -- Hover explanations, keyed by the option's label (checkboxes) or key (sliders)
 local TIPS = {
 	["Play a sound"] = "Plays a warning sound when the reminder appears.",
+	["Cast button"] = "A large button that casts Fishing, shown while a fishing pole is equipped. Move it in Edit Mode. Hidden in combat.",
 	text = "The message shown in the reminder (up to " .. ns.MAX_TEXT .. " characters). Empty restores the default.",
 	scale = "Size of the reminder.",
 	delay = "How long you can go without fishing, with a pole equipped, before the reminder appears.",
@@ -161,10 +162,10 @@ end
 -- Settings in a movable window, shown while the reminder is selected in Edit Mode
 local dialog
 
-function ns.ShowEditDialog(frame)
+function ns.ShowEditDialog()
 	if not dialog then
 		dialog = CreateFrame("Frame", "FishingReminderEditDialog", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-		dialog:SetSize(290, 228)
+		dialog:SetSize(290, 256)
 		dialog:SetFrameStrata("DIALOG")
 		dialog:SetClampedToScreen(true)
 		dialog:EnableMouse(true)
@@ -192,8 +193,9 @@ function ns.ShowEditDialog(frame)
 		Slider(dialog, "Remind after", 20, -76, 10, 300, 5, "delay", "%d sec")
 		Slider(dialog, "Scale", 20, -104, 0.5, 2, 0.05, "scale", "%.2f")
 		Checkbox(dialog, "Play a sound", 20, -132, "sound")
-		TestButton(dialog, 20, -166)
-		ResetButton(dialog, 20, -194)
+		Checkbox(dialog, "Cast button", 20, -160, "castButton")
+		TestButton(dialog, 20, -194)
+		ResetButton(dialog, 20, -222)
 	end
 	ns.RefreshOptions()
 	dialog:Show()
@@ -223,14 +225,16 @@ function ns.BuildOptions()
 	Slider(panel, "Remind after", 16, -96, 10, 300, 5, "delay", "%d sec")
 	Checkbox(panel, "Play a sound", 16, -126, "sound")
 
-	Header(panel, "Appearance", 16, -176)
-	TextBox(panel, "Message", 16, -208, "text")
-	Slider(panel, "Scale", 16, -238, 0.5, 2, 0.05, "scale", "%.2f")
-	TestButton(panel, 16, -272)
-	ResetButton(panel, 164, -272)
+	Checkbox(panel, "Cast button", 16, -152, "castButton")
+
+	Header(panel, "Appearance", 16, -202)
+	TextBox(panel, "Message", 16, -234, "text")
+	Slider(panel, "Scale", 16, -264, 0.5, 2, 0.05, "scale", "%.2f")
+	TestButton(panel, 16, -298)
+	ResetButton(panel, 164, -298)
 	local tip = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-	tip:SetPoint("TOPLEFT", 16, -306)
-	tip:SetText("Drag the reminder in Edit Mode to move it.")
+	tip:SetPoint("TOPLEFT", 16, -332)
+	tip:SetText("Drag the reminder and the cast button in Edit Mode to move them.")
 
 	-- The settings window can show the panel without a usable OnShow, so sync on
 	-- every hook it offers and once up front.
